@@ -335,14 +335,27 @@ main {
   padding-left: 2ch;
 }
 
+.prose ul > li {
+  position: relative;
+}
+
 .prose ul > li::before {
-  content: "- ";
-  margin-left: -2ch;
+  content: "-";
+  position: absolute;
+  left: -2ch;
   color: var(--accent);
 }
 
 .prose li + li {
   margin-top: 0.35em;
+}
+
+.prose li > * + * {
+  margin-top: 0.75em;
+}
+
+.prose li:has(> p) + li {
+  margin-top: 1.1em;
 }
 
 .prose ol {
