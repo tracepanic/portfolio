@@ -6,7 +6,8 @@ Source for [tracepanic.com](https://tracepanic.com). A static Astro site with no
 pnpm install
 pnpm dev      # http://localhost:3000
 pnpm build    # type-check, then build to dist/
-pnpm check    # Biome lint and format check
+pnpm format   # format with Prettier
+pnpm lint     # lint with Biome
 pnpm start    # serve dist/ like production
 ```
 
