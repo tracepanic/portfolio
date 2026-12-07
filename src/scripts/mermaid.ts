@@ -29,7 +29,7 @@ async function renderDiagrams() {
 				nodeSpacing: 28,
 				rankSpacing: 36,
 				diagramPadding: 12,
-				wrappingWidth: 200,
+				wrappingWidth: 320,
 				subGraphTitleMargin: { top: 8, bottom: 12 },
 			},
 			treeView: { rowIndent: 16, paddingX: 8, paddingY: 6 },
