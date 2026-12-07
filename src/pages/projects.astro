@@ -1,0 +1,27 @@
+---
+import { projects } from "@/data/projects";
+import Base from "@/layouts/Base.astro";
+---
+
+<Base title="Projects">
+	<div class="section">
+		<h1>Projects</h1>
+		<div class="list">
+			{
+				projects.map((project) => (
+					<div>
+						<p>
+							<strong>{project.name}</strong>
+						</p>
+						<p class="muted">{project.tagline}</p>
+						<p style="margin-top: 0.5rem">{project.description}</p>
+						<p class="links small">
+							{project.code && <a href={project.code}>code</a>}
+							{project.live && <a href={project.live}>live</a>}
+						</p>
+					</div>
+				))
+			}
+		</div>
+	</div>
+</Base>

@@ -1,0 +1,20 @@
+---
+import { stack } from "@/data/stack";
+import Base from "@/layouts/Base.astro";
+---
+
+<Base title="Tech Stack">
+	<div class="section">
+		<h1>Tech Stack</h1>
+		<div class="list">
+			{
+				stack.map((group) => (
+					<div>
+						<p class="muted">{group.label}</p>
+						<p>{group.items.join(", ")}</p>
+					</div>
+				))
+			}
+		</div>
+	</div>
+</Base>

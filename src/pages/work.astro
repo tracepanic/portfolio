@@ -1,0 +1,27 @@
+---
+import { work } from "@/data/work";
+import Base from "@/layouts/Base.astro";
+---
+
+<Base title="Work Experience">
+	<div class="section">
+		<h1>Work Experience</h1>
+		<div class="list">
+			{
+				work.map((job) => (
+					<div>
+						<p>
+							<strong>
+								{job.role} ({job.period})
+							</strong>
+						</p>
+						<p class="muted">
+							<a href={job.url}>{job.company}</a>
+						</p>
+						<p style="margin-top: 0.5rem">{job.description}</p>
+					</div>
+				))
+			}
+		</div>
+	</div>
+</Base>

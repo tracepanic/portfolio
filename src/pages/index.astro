@@ -1,0 +1,48 @@
+---
+import { changelog } from "@/data/changelog";
+import { site } from "@/data/site";
+import Base from "@/layouts/Base.astro";
+
+const sections = [
+	{ href: "/projects", label: "projects", text: "things I've built" },
+	{ href: "/work", label: "work", text: "where I've worked" },
+	{ href: "/stack", label: "stack", text: "tools and tech I use" },
+	{ href: "/writing", label: "writing", text: "notes and posts" },
+	{ href: "/contact", label: "contact", text: "ways to reach me" },
+];
+---
+
+<Base back={false}>
+	<h1 style="font-size: 1.25em">{site.name}</h1>
+	<p style="margin-top: 0.5rem">{site.bio}</p>
+
+	<div class="section">
+		<p>This site contains:</p>
+		<ul style="margin-top: 0.75rem; padding-left: 2ch">
+			{
+				sections.map((s) => (
+					<li>
+						→ <a href={s.href}>{s.label}</a>: {s.text}
+					</li>
+				))
+			}
+		</ul>
+	</div>
+
+	<div class="rule">
+		<div style="display: flex; justify-content: space-between" class="small">
+			<p>Recent Changes</p>
+			<a href="/changelog">all →</a>
+		</div>
+		<ul style="margin-top: 0.5rem">
+			{
+				changelog.slice(0, 4).map((entry) => (
+					<li class="row">
+						<span>{entry.date}</span>
+						<span>{entry.summary}</span>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+</Base>

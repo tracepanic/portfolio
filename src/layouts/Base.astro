@@ -1,0 +1,50 @@
+---
+import "@/styles/global.css";
+import { site } from "@/data/site";
+
+interface Props {
+	title?: string;
+	description?: string;
+	back?: { href: string; label: string } | false;
+}
+
+const {
+	title,
+	description = site.bio,
+	back = { href: "/", label: "home" },
+} = Astro.props;
+const fullTitle = title
+	? `${title} — ${site.name}`
+	: `${site.name} — Portfolio | ${site.role}`;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="color-scheme" content="light dark" />
+		<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fafafa" />
+		<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101010" />
+		<title>{fullTitle}</title>
+		<meta name="description" content={description} />
+		<meta name="author" content={site.name} />
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+		<link rel="manifest" href="/manifest.json" />
+	</head>
+	<body>
+		<main class="page">
+			{
+				back && (
+					<a href={back.href} class="back">
+						← <span>{back.label}</span>
+					</a>
+				)
+			}
+			<slot />
+			<footer class="rule">
+				<span>© {new Date().getFullYear()} {site.name}</span>
+			</footer>
+		</main>
+	</body>
+</html>
