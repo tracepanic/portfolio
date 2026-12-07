@@ -198,9 +198,7 @@ run plakar at "$STORE" check -fast
 On Sundays it also does a full check of the latest snapshots, plus
 maintenance to reclaim space from whatever got pruned.
 
-<!-- Screenshot: the Plakar UI showing the snapshot list
 ![Plakar UI listing nightly immich and homelab snapshots](/blog/homelab/plakar.png)
--->
 
 I also restored a folder from a snapshot and compared it against the live
 files. A backup you've never tested restoring from is just a hope.
@@ -223,9 +221,7 @@ everything but can't touch anything. It also runs network monitors that keep
 an eye on my home DNS, Immich over Tailscale, the B2 endpoint and plain old
 internet reachability.
 
-<!-- Screenshot: the Beszel system page with graphs
-![Beszel showing CPU, memory and disk graphs for the server](/blog/homelab/beszel.png)
--->
+![Beszel showing CPU, load, memory and swap graphs for the server](/blog/homelab/beszel.png)
 
 <!-- Screenshot: Beszel's container list or network monitors
 ![Beszel listing every container as healthy](/blog/homelab/beszel-containers.png)
