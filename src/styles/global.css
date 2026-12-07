@@ -5,7 +5,7 @@
 	--muted: #5f5f5f;
 	--border: #e2e2e2;
 	--code-bg: #f0f0f0;
-	--mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas,
+	--mono: "JetBrains Mono Variable", ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas,
 		"Liberation Mono", "DejaVu Sans Mono", monospace;
 }
 

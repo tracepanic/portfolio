@@ -1,4 +1,6 @@
 ---
+import "@fontsource-variable/jetbrains-mono";
+import monoLatin from "@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2?url";
 import "@/styles/global.css";
 import { site } from "@/data/site";
 
@@ -33,6 +35,7 @@ const image = new URL("/og.png", Astro.site).href;
 		<meta name="color-scheme" content="light dark" />
 		<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fafafa" />
 		<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101010" />
+		<link rel="preload" href={monoLatin} as="font" type="font/woff2" crossorigin />
 		<title>{fullTitle}</title>
 		<meta name="description" content={description} />
 		<meta name="author" content={site.name} />
