@@ -5,23 +5,21 @@ import Base from "@/layouts/Base.astro";
 ---
 
 <Base title="Work Experience">
-	<Title>Work Experience</Title>
-	<dl class="rows stack gap-lg">
-		{
-			work.map((job) => (
-				<>
-					<dt>{job.period}</dt>
-					<dd>
-						<p>
-							<strong>{job.role}</strong>
-						</p>
-						<p class="muted">
-							<a href={job.url}>{job.company}</a>
-						</p>
-						<p class="more">{job.description}</p>
-					</dd>
-				</>
-			))
-		}
-	</dl>
+  <Title>Work Experience</Title>
+  <dl class="rows stack gap-lg">
+    {work.map((job) => (
+      <>
+        <dt>{job.period}</dt>
+        <dd>
+          <p>
+            <strong>{job.role}</strong>
+          </p>
+          <p class="muted">
+            <a href={job.url}>{job.company}</a>
+          </p>
+          <p class="more">{job.description}</p>
+        </dd>
+      </>
+    ))}
+  </dl>
 </Base>

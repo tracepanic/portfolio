@@ -5,14 +5,22 @@ import Base from "@/layouts/Base.astro";
 ---
 
 <Base title="Contact">
-	<Title>Contact</Title>
-	<dl class="rows stack gap-sm">
-		<dt>Email</dt>
-		<dd><a href={`mailto:${site.email}`}>{site.email}</a></dd>
-		<dt>GitHub</dt>
-		<dd><a href={site.github}>github.com/{site.githubHandle}</a></dd>
-		<dt>LinkedIn</dt>
-		<dd><a href={site.linkedin}>{site.linkedinHandle}</a></dd>
-	</dl>
-	<p class="muted" style="margin-top: 2rem">Response time: usually within 24 hours.</p>
+  <Title>Contact</Title>
+  <dl class="rows stack gap-sm">
+    <dt>Email</dt>
+    <dd>
+      <a href={`mailto:${site.email}`}>{site.email}</a>
+    </dd>
+    <dt>GitHub</dt>
+    <dd>
+      <a href={site.github}>github.com/{site.githubHandle}</a>
+    </dd>
+    <dt>LinkedIn</dt>
+    <dd>
+      <a href={site.linkedin}>{site.linkedinHandle}</a>
+    </dd>
+  </dl>
+  <p class="muted" style="margin-top: 2rem">
+    Response time: usually within 24 hours.
+  </p>
 </Base>

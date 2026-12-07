@@ -10,44 +10,40 @@ const posts = (await getPosts()).slice(0, 3);
 ---
 
 <Base>
-	<section class="block">
-		<h1 class="site">{site.name}</h1>
-		<p class="more">{site.bio}</p>
-	</section>
+  <section class="block">
+    <h1 class="site">{site.name}</h1>
+    <p class="more">{site.bio}</p>
+  </section>
 
-	{
-		current && (
-			<section class="block">
-				<Title level={2}>Currently</Title>
-				<p>
-					{current.role} at <a href={current.url}>{current.company}</a>
-				</p>
-			</section>
-		)
-	}
+  {current && (
+    <section class="block">
+      <Title level={2}>Currently</Title>
+      <p>
+        {current.role} at <a href={current.url}>{current.company}</a>
+      </p>
+    </section>
+  )}
 
-	{
-		posts.length > 0 && (
-			<section class="block">
-				<Title level={2} more={{ href: "/blog", label: "all posts →" }}>
-					Latest posts
-				</Title>
-				<dl class="rows stack gap-md">
-					{posts.map((post) => (
-						<>
-							<dt>{isoDate(post.data.date)}</dt>
-							<dd>
-								<a href={`/blog/${post.id}`}>
-									<strong>{post.data.title}</strong>
-								</a>
-								{post.data.description && (
-									<p class="muted">{post.data.description}</p>
-								)}
-							</dd>
-						</>
-					))}
-				</dl>
-			</section>
-		)
-	}
+  {posts.length > 0 && (
+    <section class="block">
+      <Title level={2} more={{ href: "/blog", label: "all posts →" }}>
+        Latest posts
+      </Title>
+      <dl class="rows stack gap-md">
+        {posts.map((post) => (
+          <>
+            <dt>{isoDate(post.data.date)}</dt>
+            <dd>
+              <a href={`/blog/${post.id}`}>
+                <strong>{post.data.title}</strong>
+              </a>
+              {post.data.description && (
+                <p class="muted">{post.data.description}</p>
+              )}
+            </dd>
+          </>
+        ))}
+      </dl>
+    </section>
+  )}
 </Base>

@@ -5,41 +5,39 @@ import Base from "@/layouts/Base.astro";
 ---
 
 <Base title="Projects">
-	<Title count={projects.length}>Projects</Title>
-	<dl class="rows stack gap-lg">
-		{
-			projects.map((project) => {
-				const href = project.live ?? project.code;
-				return (
-					<>
-						<dt>{project.year ?? "—"}</dt>
-						<dd>
-							{href ? (
-								<a href={href}>
-									<strong>{project.name}</strong>
-								</a>
-							) : (
-								<strong>{project.name}</strong>
-							)}
-							{project.image && (
-								<img
-									src={project.image}
-									alt={`Screenshot of ${project.name}`}
-									class="shot"
-									loading="lazy"
-								/>
-							)}
-							<p>{project.description}</p>
-							{(project.code || project.live) && (
-								<p class="links muted">
-									{project.code && <a href={project.code}>code</a>}
-									{project.live && <a href={project.live}>live</a>}
-								</p>
-							)}
-						</dd>
-					</>
-				);
-			})
-		}
-	</dl>
+  <Title count={projects.length}>Projects</Title>
+  <dl class="rows stack gap-lg">
+    {projects.map((project) => {
+      const href = project.live ?? project.code;
+      return (
+        <>
+          <dt>{project.year ?? "—"}</dt>
+          <dd>
+            {href ? (
+              <a href={href}>
+                <strong>{project.name}</strong>
+              </a>
+            ) : (
+              <strong>{project.name}</strong>
+            )}
+            {project.image && (
+              <img
+                src={project.image}
+                alt={`Screenshot of ${project.name}`}
+                class="shot"
+                loading="lazy"
+              />
+            )}
+            <p>{project.description}</p>
+            {(project.code || project.live) && (
+              <p class="links muted">
+                {project.code && <a href={project.code}>code</a>}
+                {project.live && <a href={project.live}>live</a>}
+              </p>
+            )}
+          </dd>
+        </>
+      );
+    })}
+  </dl>
 </Base>

@@ -7,29 +7,27 @@ const posts = await getPosts();
 ---
 
 <Base title="Blog">
-	<Title count={posts.length}>Blog</Title>
-	{
-		posts.length === 0 ? (
-			<p class="muted">Nothing here yet.</p>
-		) : (
-			<dl class="rows stack gap-lg">
-				{posts.map((post) => (
-					<>
-						<dt>{isoDate(post.data.date)}</dt>
-						<dd>
-							<a href={`/blog/${post.id}`}>
-								<strong>{post.data.title}</strong>
-							</a>
-							{post.data.description && <p>{post.data.description}</p>}
-							<p class="muted">
-								{readingTime(post.body)}
-								{post.data.tags.length > 0 &&
-									` · ${post.data.tags.map((tag) => `[${tag}]`).join(" ")}`}
-							</p>
-						</dd>
-					</>
-				))}
-			</dl>
-		)
-	}
+  <Title count={posts.length}>Blog</Title>
+  {posts.length === 0 ? (
+    <p class="muted">Nothing here yet.</p>
+  ) : (
+    <dl class="rows stack gap-lg">
+      {posts.map((post) => (
+        <>
+          <dt>{isoDate(post.data.date)}</dt>
+          <dd>
+            <a href={`/blog/${post.id}`}>
+              <strong>{post.data.title}</strong>
+            </a>
+            {post.data.description && <p>{post.data.description}</p>}
+            <p class="muted">
+              {readingTime(post.body)}
+              {post.data.tags.length > 0 &&
+                ` · ${post.data.tags.map((tag) => `[${tag}]`).join(" ")}`}
+            </p>
+          </dd>
+        </>
+      ))}
+    </dl>
+  )}
 </Base>

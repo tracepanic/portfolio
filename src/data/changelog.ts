@@ -1,17 +1,17 @@
 export type ChangelogEntry = {
-	date: string; // ISO: YYYY-MM-DD
-	summary: string;
+  date: string; // ISO: YYYY-MM-DD
+  summary: string;
 };
 
 const entries: ChangelogEntry[] = [
-	{
-		date: "2026-12-08",
-		summary: "Rebuild as a static Astro site with a plain-text look",
-	},
-	{ date: "2026-02-04", summary: "Redesign portfolio" },
+  {
+    date: "2026-12-08",
+    summary: "Rebuild as a static Astro site with a plain-text look",
+  },
+  { date: "2026-02-04", summary: "Redesign portfolio" },
 ];
 
 // Always newest first, regardless of authoring order.
 export const changelog: ChangelogEntry[] = [...entries].sort((a, b) =>
-	a.date < b.date ? 1 : -1,
+  a.date < b.date ? 1 : -1,
 );

@@ -1,28 +1,31 @@
 ---
 import "@fontsource-variable/jetbrains-mono";
+
 import monoLatin from "@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2?url";
+
 import "@/styles/global.css";
+
 import { nav, site } from "@/data/site";
 
 interface Props {
-	title?: string;
-	description?: string;
-	type?: "website" | "article";
+  title?: string;
+  description?: string;
+  type?: "website" | "article";
 }
 
 const { title, description = site.bio, type = "website" } = Astro.props;
 const fullTitle = title
-	? `${title} — ${site.name}`
-	: `${site.name} — Portfolio | ${site.role}`;
+  ? `${title} — ${site.name}`
+  : `${site.name} — Portfolio | ${site.role}`;
 const path = Astro.url.pathname
-	.replace(/(\/index)?\.html$/, "")
-	.replace(/\/$/, "");
+  .replace(/(\/index)?\.html$/, "")
+  .replace(/\/$/, "");
 const canonical = `${site.url}${path}`;
 const segments = path.split("/").filter(Boolean);
 const crumbs = segments.map((segment, i) => ({
-	label: segment,
-	href: `/${segments.slice(0, i + 1).join("/")}`,
-	last: i === segments.length - 1,
+  label: segment,
+  href: `/${segments.slice(0, i + 1).join("/")}`,
+  last: i === segments.length - 1,
 }));
 const section = segments[0] ? `/${segments[0]}` : "";
 const image = new URL("/og.png", Astro.site).href;
@@ -30,77 +33,94 @@ const image = new URL("/og.png", Astro.site).href;
 
 <!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="color-scheme" content="light dark" />
-		<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fafafa" />
-		<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101010" />
-		<link rel="preload" href={monoLatin} as="font" type="font/woff2" crossorigin />
-		<title>{fullTitle}</title>
-		<meta name="description" content={description} />
-		<meta name="author" content={site.name} />
-		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-		<link rel="manifest" href="/manifest.json" />
-		<link rel="canonical" href={canonical} />
-		<link rel="alternate" type="application/rss+xml" title={`${site.name} — Blog`} href="/rss.xml" />
-		<meta property="og:type" content={type} />
-		<meta property="og:site_name" content={site.name} />
-		<meta property="og:url" content={canonical} />
-		<meta property="og:title" content={fullTitle} />
-		<meta property="og:description" content={description} />
-		<meta property="og:image" content={image} />
-		<meta property="og:image:width" content="1200" />
-		<meta property="og:image:height" content="630" />
-		<meta name="twitter:card" content="summary_large_image" />
-		<meta name="twitter:title" content={fullTitle} />
-		<meta name="twitter:description" content={description} />
-		<meta name="twitter:image" content={image} />
-	</head>
-	<body>
-		<div class="page">
-			<header class="top">
-				<p class="crumbs">
-					<a href="/" class="site">{new URL(site.url).host}</a>
-					{
-						crumbs.map((crumb) =>
-							crumb.last ? (
-								<span class="muted">/{crumb.label}</span>
-							) : (
-								<span class="muted">
-									/<a href={crumb.href}>{crumb.label}</a>
-								</span>
-							),
-						)
-					}
-				</p>
-				<nav class="nav">
-					{
-						nav.map((item) => (
-							<a
-								href={item.href}
-								aria-current={section === item.href ? "page" : undefined}
-							>
-								{item.label}
-							</a>
-						))
-					}
-				</nav>
-			</header>
-			<main>
-				<slot />
-			</main>
-			<footer class="sig">
-				<p>-- </p>
-				<p>{site.name}</p>
-				<p class="nav">
-					<a href={`mailto:${site.email}`}>email</a>
-					<a href={site.github}>github</a>
-					<a href={site.linkedin}>linkedin</a>
-					<a href="/rss.xml">rss</a>
-					<a href="/changelog">changelog</a>
-				</p>
-			</footer>
-		</div>
-	</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="theme-color"
+      media="(prefers-color-scheme: light)"
+      content="#fafafa"
+    />
+    <meta
+      name="theme-color"
+      media="(prefers-color-scheme: dark)"
+      content="#101010"
+    />
+    <link
+      rel="preload"
+      href={monoLatin}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={site.name} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="canonical" href={canonical} />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={`${site.name} — Blog`}
+      href="/rss.xml"
+    />
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+  </head>
+  <body>
+    <div class="page">
+      <header class="top">
+        <p class="crumbs">
+          <a href="/" class="site">
+            {new URL(site.url).host}
+          </a>
+          {crumbs.map((crumb) =>
+            crumb.last ? (
+              <span class="muted">/{crumb.label}</span>
+            ) : (
+              <span class="muted">
+                /<a href={crumb.href}>{crumb.label}</a>
+              </span>
+            ),
+          )}
+        </p>
+        <nav class="nav">
+          {nav.map((item) => (
+            <a
+              href={item.href}
+              aria-current={section === item.href ? "page" : undefined}
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+      </header>
+      <main>
+        <slot />
+      </main>
+      <footer class="sig">
+        <p>--</p>
+        <p>{site.name}</p>
+        <p class="nav">
+          <a href={`mailto:${site.email}`}>email</a>
+          <a href={site.github}>github</a>
+          <a href={site.linkedin}>linkedin</a>
+          <a href="/rss.xml">rss</a>
+          <a href="/changelog">changelog</a>
+        </p>
+      </footer>
+    </div>
+  </body>
 </html>

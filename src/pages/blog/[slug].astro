@@ -1,12 +1,13 @@
 ---
 import { render } from "astro:content";
+
 import { site } from "@/data/site";
 import Base from "@/layouts/Base.astro";
 import { getPosts, mailDate, readingTime } from "@/lib/posts";
 
 export async function getStaticPaths() {
-	const posts = await getPosts();
-	return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
 }
 
 const { post } = Astro.props;
@@ -15,52 +16,50 @@ const sections = headings.filter((heading) => heading.depth === 2);
 ---
 
 <Base
-	title={post.data.title}
-	description={post.data.description}
-	type="article"
+  title={post.data.title}
+  description={post.data.description}
+  type="article"
 >
-	<article>
-		<dl class="headers">
-			<dt>From:</dt>
-			<dd>{site.name}</dd>
-			<dt>Date:</dt>
-			<dd>
-				<time datetime={post.data.date.toISOString()}>
-					{mailDate(post.data.date)}
-				</time>{" "}
-				<span class="muted">({readingTime(post.body)})</span>
-			</dd>
-			<dt>Subject:</dt>
-			<dd><h1>{post.data.title}</h1></dd>
-			{
-				post.data.tags.length > 0 && (
-					<>
-						<dt>Tags:</dt>
-						<dd>{post.data.tags.map((tag) => `[${tag}]`).join(" ")}</dd>
-					</>
-				)
-			}
-		</dl>
-		{
-			sections.length >= 3 && (
-				<nav class="toc" aria-label="Contents">
-					<p class="muted">Contents:</p>
-					<ol>
-						{sections.map((heading) => (
-							<li>
-								<a href={`#${heading.slug}`}>{heading.text}</a>
-							</li>
-						))}
-					</ol>
-				</nav>
-			)
-		}
-		<div class="prose">
-			<Content />
-		</div>
-	</article>
+  <article>
+    <dl class="headers">
+      <dt>From:</dt>
+      <dd>{site.name}</dd>
+      <dt>Date:</dt>
+      <dd>
+        <time datetime={post.data.date.toISOString()}>
+          {mailDate(post.data.date)}
+        </time>{" "}
+        <span class="muted">({readingTime(post.body)})</span>
+      </dd>
+      <dt>Subject:</dt>
+      <dd>
+        <h1>{post.data.title}</h1>
+      </dd>
+      {post.data.tags.length > 0 && (
+        <>
+          <dt>Tags:</dt>
+          <dd>{post.data.tags.map((tag) => `[${tag}]`).join(" ")}</dd>
+        </>
+      )}
+    </dl>
+    {sections.length >= 3 && (
+      <nav class="toc" aria-label="Contents">
+        <p class="muted">Contents:</p>
+        <ol>
+          {sections.map((heading) => (
+            <li>
+              <a href={`#${heading.slug}`}>{heading.text}</a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+    )}
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
 </Base>
 
 <script>
-	import "@/scripts/mermaid";
+  import "@/scripts/mermaid";
 </script>

@@ -5,15 +5,13 @@ import Base from "@/layouts/Base.astro";
 ---
 
 <Base title="Changelog">
-	<Title count={changelog.length}>Changelog</Title>
-	<dl class="rows">
-		{
-			changelog.map((entry) => (
-				<>
-					<dt>{entry.date}</dt>
-					<dd>{entry.summary}</dd>
-				</>
-			))
-		}
-	</dl>
+  <Title count={changelog.length}>Changelog</Title>
+  <dl class="rows">
+    {changelog.map((entry) => (
+      <>
+        <dt>{entry.date}</dt>
+        <dd>{entry.summary}</dd>
+      </>
+    ))}
+  </dl>
 </Base>
