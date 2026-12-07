@@ -12,5 +12,17 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "writing",
+      "destination": "/blog",
+      "type": 301
+    },
+    {
+      "source": "writing/:slug",
+      "destination": "/blog/:slug",
+      "type": 301
+    }
   ]
 }

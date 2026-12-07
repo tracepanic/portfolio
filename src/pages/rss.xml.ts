@@ -7,7 +7,7 @@ export const GET: APIRoute = async () => {
 	const posts = await getPosts();
 	const items = posts
 		.map((post) => {
-			const link = `${site.url}/writing/${post.id}`;
+			const link = `${site.url}/blog/${post.id}`;
 			return `<item>
 <title>${escapeXml(post.data.title)}</title>
 <link>${link}</link>
@@ -24,8 +24,8 @@ export const GET: APIRoute = async () => {
 	const body = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
-<title>${escapeXml(`${site.name} — Writing`)}</title>
-<link>${site.url}/writing</link>
+<title>${escapeXml(`${site.name} — Blog`)}</title>
+<link>${site.url}/blog</link>
 <description>${escapeXml(site.bio)}</description>
 <language>en</language>
 <atom:link href="${site.url}/rss.xml" rel="self" type="application/rss+xml" />

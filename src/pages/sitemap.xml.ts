@@ -2,7 +2,7 @@ import type { APIRoute } from "astro";
 import { site } from "@/data/site";
 import { getPosts, isoDate } from "@/lib/posts";
 
-const pages = ["", "/projects", "/work", "/writing", "/changelog", "/contact"];
+const pages = ["", "/projects", "/work", "/blog", "/changelog", "/contact"];
 
 export const GET: APIRoute = async () => {
 	const posts = await getPosts();
@@ -10,7 +10,7 @@ export const GET: APIRoute = async () => {
 		...pages.map((path) => `<url><loc>${site.url}${path}</loc></url>`),
 		...posts.map(
 			(post) =>
-				`<url><loc>${site.url}/writing/${post.id}</loc><lastmod>${isoDate(post.data.date)}</lastmod></url>`,
+				`<url><loc>${site.url}/blog/${post.id}</loc><lastmod>${isoDate(post.data.date)}</lastmod></url>`,
 		),
 	];
 	const body = `<?xml version="1.0" encoding="UTF-8"?>

@@ -6,8 +6,8 @@ import { getPosts, isoDate, readingTime } from "@/lib/posts";
 const posts = await getPosts();
 ---
 
-<Base title="Writing">
-	<Title count={posts.length}>Writing</Title>
+<Base title="Blog">
+	<Title count={posts.length}>Blog</Title>
 	{
 		posts.length === 0 ? (
 			<p class="muted">Nothing here yet.</p>
@@ -17,7 +17,7 @@ const posts = await getPosts();
 					<>
 						<dt>{isoDate(post.data.date)}</dt>
 						<dd>
-							<a href={`/writing/${post.id}`}>
+							<a href={`/blog/${post.id}`}>
 								<strong>{post.data.title}</strong>
 							</a>
 							{post.data.description && <p>{post.data.description}</p>}
