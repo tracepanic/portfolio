@@ -424,8 +424,6 @@ main {
 }
 
 .prose .diagram {
-	width: max-content;
-	max-width: calc(100vw - 3rem);
 	margin: 1.5rem 0;
 	overflow-x: auto;
 	white-space: pre;
@@ -434,7 +432,8 @@ main {
 
 .prose .diagram svg {
 	display: block;
-	max-width: none;
+	margin: 0 auto;
+	max-width: 100%;
 	height: auto;
 	white-space: normal;
 }
