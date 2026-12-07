@@ -241,9 +241,10 @@ Every container has a health check now too. So "running" actually means
   Immich's Quick Sync option wants a 7th-gen CPU and mine's 6th gen, so it
   uses VAAPI on the same GPU instead.
 - **A backup DNS upstream.** One evening sites kept failing to load, on and
-  off. Turns out AdGuard's only upstream, Quad9, was failing every few minutes. Yes, I know.
-  You should always have a backup DNS. Stupid of me. Now AdGuard asks Quad9
-  and Cloudflare at the same time and takes whichever answers first.
+  off. Turns out AdGuard's only upstream, Quad9, was failing every few
+  minutes. Yes, I know. You should always have a backup DNS. Stupid of me. Now
+  AdGuard asks Quad9 and Cloudflare at the same time and takes whichever
+  answers first.
 
 ## Where it's at now
 
