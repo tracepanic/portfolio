@@ -1,11 +1,11 @@
 {
   "name": "Patrick Obama — Portfolio",
   "short_name": "Patrick Obama",
-  "description": "Full-stack developer building secure, performant web applications.",
+  "description": "Frontend & docs engineer. I build web apps with React, TanStack and TypeScript, and write the docs that explain them.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#fafafa",
-  "theme_color": "#0c0c0c",
+  "theme_color": "#fafafa",
   "icons": [
     {
       "src": "/favicon.svg",
