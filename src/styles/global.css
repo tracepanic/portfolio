@@ -429,6 +429,11 @@ main {
 
 .zoom::backdrop {
   background: color-mix(in srgb, var(--bg) 92%, transparent);
+  transition: opacity 220ms ease;
+}
+
+.zoom.is-hidden::backdrop {
+  opacity: 0;
 }
 
 .zoom img {
@@ -484,4 +489,10 @@ main {
 
 .prose .diagram .cluster rect {
   stroke-dasharray: 4 3;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zoom::backdrop {
+    transition: none;
+  }
 }
