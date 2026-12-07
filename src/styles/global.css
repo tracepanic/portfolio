@@ -70,13 +70,17 @@ a:hover {
 	color: var(--muted);
 }
 
+main a {
+	text-decoration-color: var(--accent);
+}
+
 ::selection {
-	background: var(--fg);
+	background: var(--accent);
 	color: var(--bg);
 }
 
 :focus-visible {
-	outline: 1px dashed var(--fg);
+	outline: 1px dashed var(--accent);
 	outline-offset: 2px;
 }
 
@@ -121,6 +125,10 @@ a:hover {
 	color: var(--fg);
 }
 
+.top .nav a[aria-current="page"] {
+	text-decoration-color: var(--accent);
+}
+
 main {
 	margin-top: 2rem;
 }
@@ -148,6 +156,10 @@ main {
 .title-more {
 	font-weight: 400;
 	color: var(--muted);
+}
+
+.title-more:hover {
+	color: var(--accent);
 }
 
 .title .muted {
@@ -203,13 +215,13 @@ main {
 
 .links a::before {
 	content: "[";
-	color: var(--muted);
+	color: var(--accent);
 	display: inline-block;
 }
 
 .links a::after {
 	content: "]";
-	color: var(--muted);
+	color: var(--accent);
 	display: inline-block;
 }
 
@@ -232,6 +244,7 @@ main {
 
 .sig p:first-child {
 	white-space: pre;
+	color: var(--accent);
 }
 
 .headers {
@@ -279,10 +292,6 @@ main {
 
 .prose > * + * {
 	margin-top: 1.1em;
-}
-
-.prose a {
-	text-decoration-color: var(--accent);
 }
 
 .prose strong {
