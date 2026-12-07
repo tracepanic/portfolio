@@ -16,8 +16,6 @@ export const projects: Project[] = [
 		description:
 			"Built platform for hosting hackathons and publishing apps created with Compyle AI. Handles user management, event organization, and app marketplace. Built with Next.js, TanStack, Drizzle, PostgreSQL.",
 		year: 2025,
-		code: "https://github.com/tracepanic/compyle",
-		live: "https://compyle.tracepanic.com",
 		featured: true,
 	},
 	{
@@ -27,8 +25,6 @@ export const projects: Project[] = [
 		description:
 			"Built for IBM 2025 Global Hackathon. Generates personalized courses and learning paths based on user input and resume analysis. Built with TypeScript, Next.js, IBM Granite AI models.",
 		year: 2025,
-		code: "https://github.com/tracepanic/skillbridge",
-		live: "https://skillbridge.tracepanic.com",
 		featured: true,
 	},
 	{
@@ -37,12 +33,11 @@ export const projects: Project[] = [
 		description:
 			"Built for 2025 Next.js Global Hackathon. Manages personal links and content collections with sharing capabilities. TypeScript, Next.js, Server Actions, Prisma, Tailwind CSS.",
 		year: 2025,
-		code: "https://github.com/tracepanic/link-space",
-		live: "https://spaces.tracepanic.com",
 		featured: true,
 	},
 	{
 		name: "Luzin",
+		year: 2025,
 		tagline: "Full-stack learning management system.",
 		description:
 			"Feature-rich LMS with course management, user enrollment, and progress tracking. Built with TypeScript, Next.js, Prisma, TanStack, Tailwind CSS.",
@@ -53,6 +48,5 @@ export const projects: Project[] = [
 		description:
 			"Version of Infinite Craft that runs in the CLI, as a Telegram bot, or as a backend server. Written in Go.",
 		year: 2025,
-		code: "https://github.com/tracepanic/open-craft",
 	},
 ];
