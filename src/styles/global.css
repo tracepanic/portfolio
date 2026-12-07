@@ -214,3 +214,31 @@ footer {
 .prose img {
 	max-width: 100%;
 }
+
+.headers {
+	display: grid;
+	grid-template-columns: max-content 1fr;
+	column-gap: 1ch;
+	margin: 0;
+	padding-bottom: 1rem;
+	border-bottom: 1px dashed var(--border);
+}
+
+.headers dt {
+	color: var(--muted);
+}
+
+.headers dd {
+	margin: 0;
+}
+
+.archive-meta {
+	margin-top: 0.25rem;
+	padding-left: calc(10ch + 1rem);
+}
+
+@media (max-width: 480px) {
+	.archive-meta {
+		padding-left: 0;
+	}
+}
