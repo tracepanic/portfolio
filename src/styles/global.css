@@ -88,6 +88,8 @@ a:hover {
 }
 
 .top {
+	display: grid;
+	gap: 0.5rem;
 	padding-bottom: 0.75rem;
 	border-bottom: 1px solid var(--border);
 }
@@ -100,7 +102,12 @@ a:hover {
 .nav {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 0 1.5ch;
+	gap: 0 2ch;
+}
+
+.nav a {
+	display: inline-block;
+	padding: 0.25rem 0;
 }
 
 .top .nav a {
