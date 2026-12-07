@@ -12,7 +12,16 @@ import Base from "@/layouts/Base.astro";
 					<div>
 						<p>
 							<strong>{project.name}</strong>
+							{project.year && <span class="muted"> ({project.year})</span>}
 						</p>
+						{project.image && (
+							<img
+								src={project.image}
+								alt={`Screenshot of ${project.name}`}
+								class="shot"
+								loading="lazy"
+							/>
+						)}
 						<p class="muted">{project.tagline}</p>
 						<p style="margin-top: 0.5rem">{project.description}</p>
 						<p class="links small">

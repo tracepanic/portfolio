@@ -242,3 +242,10 @@ footer {
 		padding-left: 0;
 	}
 }
+
+.shot {
+	display: block;
+	max-width: 100%;
+	margin-top: 0.5rem;
+	border: 1px solid var(--border);
+}
