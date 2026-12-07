@@ -1,7 +1,7 @@
 export const site = {
 	name: "Patrick Obama",
-	role: "Frontend & Docs Engineer",
-	bio: "Frontend & docs engineer. I build web apps with React, TanStack and TypeScript, and write the docs that explain them.",
+	role: "Full-Stack Developer",
+	bio: "Full-stack developer building secure, performant web applications with Next.js, NestJS, TanStack, TypeScript and PostgreSQL.",
 	current: {
 		role: "Frontend & Docs Engineer",
 		company: "Plakar",
