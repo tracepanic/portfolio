@@ -1,20 +1,62 @@
 ---
 import Title from "@/components/Title.astro";
-import { changelog } from "@/data/changelog";
+import { projects } from "@/data/projects";
 import { site } from "@/data/site";
+import { work } from "@/data/work";
 import Base from "@/layouts/Base.astro";
 import { getPosts, isoDate } from "@/lib/posts";
 
+const current = work.filter((job) => job.period.endsWith("Present"));
+const featured = projects.filter((project) => project.featured);
 const posts = (await getPosts()).slice(0, 3);
 ---
 
 <Base>
 	<section class="block">
 		<h1 class="site">{site.name}</h1>
-		<p class="muted">
-			{site.current.role} at <a href={site.current.url}>{site.current.company}</a>
-		</p>
 		<p class="more">{site.bio}</p>
+	</section>
+
+	{
+		current.length > 0 && (
+			<section class="block">
+				<Title level={2}>Currently</Title>
+				<dl class="rows">
+					{current.map((job) => (
+						<>
+							<dt>
+								<a href={job.url}>{job.company}</a>
+							</dt>
+							<dd>{job.role}</dd>
+						</>
+					))}
+				</dl>
+			</section>
+		)
+	}
+
+	<section class="block">
+		<Title level={2}>Selected projects</Title>
+		<div class="entries">
+			{
+				featured.map((project) => (
+					<article>
+						<h3>
+							<strong>{project.name}</strong>
+							{project.year && <span class="muted"> {project.year}</span>}
+						</h3>
+						<p>{project.tagline}</p>
+						{(project.code || project.live) && (
+							<p class="links">
+								{project.code && <a href={project.code}>code</a>}
+								{project.live && <a href={project.live}>live</a>}
+							</p>
+						)}
+					</article>
+				))
+			}
+		</div>
+		<p class="more"><a href="/projects">all projects</a></p>
 	</section>
 
 	{
@@ -31,22 +73,8 @@ const posts = (await getPosts()).slice(0, 3);
 						</>
 					))}
 				</dl>
+				<p class="more"><a href="/writing">all writing</a></p>
 			</section>
 		)
 	}
-
-	<section class="block">
-		<Title level={2}>Recent changes</Title>
-		<dl class="rows">
-			{
-				changelog.slice(0, 4).map((entry) => (
-					<>
-						<dt>{entry.date}</dt>
-						<dd>{entry.summary}</dd>
-					</>
-				))
-			}
-		</dl>
-		<p class="more"><a href="/changelog">all changes</a></p>
-	</section>
 </Base>

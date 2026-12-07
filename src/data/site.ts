@@ -2,11 +2,6 @@ export const site = {
 	name: "Patrick Obama",
 	role: "Full-Stack Developer",
 	bio: "Full-stack developer building secure, performant web applications with Next.js, NestJS, TanStack, TypeScript and PostgreSQL.",
-	current: {
-		role: "Frontend & Docs Engineer",
-		company: "Plakar",
-		url: "https://plakar.io",
-	},
 	url: "https://tracepanic.com",
 	email: "patrickobamascript@gmail.com",
 	github: "https://github.com/tracepanic",

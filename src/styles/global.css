@@ -149,6 +149,10 @@ main {
 	margin-top: 1.5rem;
 }
 
+.block .entries > * + * {
+	margin-top: 1rem;
+}
+
 .rows {
 	display: grid;
 	grid-template-columns: max-content 1fr;
@@ -156,6 +160,7 @@ main {
 }
 
 .rows > dt {
+	min-width: 10ch;
 	color: var(--muted);
 	font-variant-numeric: tabular-nums;
 }
