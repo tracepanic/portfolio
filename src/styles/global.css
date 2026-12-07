@@ -389,15 +389,6 @@ main {
 	border: 1px solid var(--border);
 }
 
-.post-end {
-	margin-top: 3rem;
-	padding-top: 1rem;
-	border-top: 1px dashed var(--border);
-}
-
-.post-end .rows {
-	row-gap: 0.35rem;
-}
 
 .prose table {
 	display: block;
