@@ -124,15 +124,26 @@ main {
 }
 
 .title {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 0 2ch;
 	font-weight: 700;
 	margin-bottom: 1rem;
 }
 
 .title::after {
+	flex-basis: 100%;
 	content: "--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------";
 	display: block;
 	overflow: hidden;
 	white-space: nowrap;
+	font-weight: 400;
+	color: var(--muted);
+}
+
+.title-more {
 	font-weight: 400;
 	color: var(--muted);
 }

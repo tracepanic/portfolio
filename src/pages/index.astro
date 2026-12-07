@@ -29,18 +29,24 @@ const posts = (await getPosts()).slice(0, 3);
 	{
 		posts.length > 0 && (
 			<section class="block">
-				<Title level={2}>Latest writing</Title>
-				<dl class="rows">
+				<Title level={2} more={{ href: "/writing", label: "all posts →" }}>
+					Latest writing
+				</Title>
+				<dl class="rows stack gap-md">
 					{posts.map((post) => (
 						<>
 							<dt>{isoDate(post.data.date)}</dt>
 							<dd>
-								<a href={`/writing/${post.id}`}>{post.data.title}</a>
+								<a href={`/writing/${post.id}`}>
+									<strong>{post.data.title}</strong>
+								</a>
+								{post.data.description && (
+									<p class="muted">{post.data.description}</p>
+								)}
 							</dd>
 						</>
 					))}
 				</dl>
-				<p class="more"><a href="/writing">all writing</a></p>
 			</section>
 		)
 	}

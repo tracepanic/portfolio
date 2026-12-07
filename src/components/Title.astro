@@ -2,12 +2,14 @@
 interface Props {
 	count?: number;
 	level?: 1 | 2;
+	more?: { href: string; label: string };
 }
 
-const { count, level = 1 } = Astro.props;
+const { count, level = 1, more } = Astro.props;
 const Tag = level === 1 ? "h1" : "h2";
 ---
 
 <Tag class="title">
-	<slot />{count !== undefined && <span class="muted"> ({count})</span>}
+	<span><slot />{count !== undefined && <span class="muted"> ({count})</span>}</span>
+	{more && <a href={more.href} class="title-more">{more.label}</a>}
 </Tag>
