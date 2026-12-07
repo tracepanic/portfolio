@@ -7,6 +7,7 @@ pnpm install
 pnpm dev      # http://localhost:3000
 pnpm build    # type-check, then build to dist/
 pnpm check    # Biome lint and format check
+pnpm start    # serve dist/ like production
 ```
 
 ## Content
@@ -14,3 +15,7 @@ pnpm check    # Biome lint and format check
 - Site details, projects, work, stack and changelog live in `src/data`.
 - Posts are Markdown files in `src/content/blog`. Frontmatter takes `title`, `date`, `description`, `tags` and `draft`. Drafts show in `pnpm dev` only.
 - The RSS feed is at `/rss.xml` and the sitemap is at `/sitemap.xml`.
+
+## Deploy
+
+Hosted on Railway. Railway runs `pnpm build`, then `pnpm start`, which serves `dist/` on `$PORT` with clean URLs. Server settings are in `serve.json`.

@@ -8,14 +8,20 @@
     "preview": "astro preview",
     "format": "biome format",
     "lint": "biome lint",
-    "check": "biome check"
+    "check": "biome check",
+    "start": "serve dist --config ../serve.json --listen tcp://0.0.0.0:${PORT:-3000} --no-clipboard"
   },
   "dependencies": {
-    "astro": "^7.4.14"
+    "astro": "^7.4.14",
+    "serve": "^14.2.8"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@biomejs/biome": "2.2.4",
     "typescript": "^5.7.2"
-  }
+  },
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "packageManager": "pnpm@12.26.0"
 }
