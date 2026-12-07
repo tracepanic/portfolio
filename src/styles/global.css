@@ -422,3 +422,20 @@ main {
 	color: var(--muted);
 	white-space: nowrap;
 }
+
+.prose .diagram {
+	margin-left: 0;
+	margin-right: 0;
+	padding: 1rem;
+	overflow-x: auto;
+	text-align: center;
+	white-space: pre;
+	color: var(--muted);
+	border: 1px dashed var(--border);
+}
+
+.prose .diagram svg {
+	max-width: 100%;
+	height: auto;
+	white-space: normal;
+}
