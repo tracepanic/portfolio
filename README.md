@@ -14,6 +14,7 @@ pnpm start    # serve dist/ like production
 
 - Site details, projects, work and changelog live in `src/data`.
 - Posts are Markdown files in `src/content/blog`. Frontmatter takes `title`, `date`, `description`, `tags` and `draft`. Drafts show in `pnpm dev` only.
+- Diagrams go in fenced ` ```mermaid ` blocks and render with the site colours.
 - The RSS feed is at `/rss.xml` and the sitemap is at `/sitemap.xml`.
 
 ## Deploy
