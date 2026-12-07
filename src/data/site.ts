@@ -18,7 +18,6 @@ export const site = {
 export const nav = [
 	{ href: "/projects", label: "projects", text: "things I've built" },
 	{ href: "/work", label: "work", text: "where I've worked" },
-	{ href: "/stack", label: "stack", text: "tools and tech I use" },
 	{ href: "/writing", label: "writing", text: "notes and posts" },
 	{ href: "/contact", label: "contact", text: "ways to reach me" },
 ] as const;

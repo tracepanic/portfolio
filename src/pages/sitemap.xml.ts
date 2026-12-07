@@ -2,15 +2,7 @@ import type { APIRoute } from "astro";
 import { site } from "@/data/site";
 import { getPosts, isoDate } from "@/lib/posts";
 
-const pages = [
-	"",
-	"/projects",
-	"/work",
-	"/stack",
-	"/writing",
-	"/changelog",
-	"/contact",
-];
+const pages = ["", "/projects", "/work", "/writing", "/changelog", "/contact"];
 
 export const GET: APIRoute = async () => {
 	const posts = await getPosts();
