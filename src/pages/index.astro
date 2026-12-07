@@ -1,15 +1,7 @@
 ---
 import { changelog } from "@/data/changelog";
-import { site } from "@/data/site";
+import { nav, site } from "@/data/site";
 import Base from "@/layouts/Base.astro";
-
-const sections = [
-	{ href: "/projects", label: "projects", text: "things I've built" },
-	{ href: "/work", label: "work", text: "where I've worked" },
-	{ href: "/stack", label: "stack", text: "tools and tech I use" },
-	{ href: "/writing", label: "writing", text: "notes and posts" },
-	{ href: "/contact", label: "contact", text: "ways to reach me" },
-];
 ---
 
 <Base back={false}>
@@ -20,7 +12,7 @@ const sections = [
 		<p>This site contains:</p>
 		<ul style="margin-top: 0.75rem; padding-left: 2ch">
 			{
-				sections.map((s) => (
+				nav.map((s) => (
 					<li>
 						→ <a href={s.href}>{s.label}</a>: {s.text}
 					</li>
