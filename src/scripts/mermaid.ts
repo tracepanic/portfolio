@@ -32,6 +32,7 @@ async function renderDiagrams() {
 				wrappingWidth: 200,
 				subGraphTitleMargin: { top: 8, bottom: 12 },
 			},
+			treeView: { rowIndent: 16, paddingX: 8, paddingY: 6 },
 			fontFamily: getComputedStyle(document.body).fontFamily,
 			themeVariables: {
 				darkMode: scheme.matches,
@@ -57,14 +58,26 @@ async function renderDiagrams() {
 				actorTextColor: token("--fg"),
 				signalColor: token("--muted"),
 				signalTextColor: token("--fg"),
+				treeView: {
+					labelFontSize: "14px",
+					labelColor: token("--fg"),
+					lineColor: token("--muted"),
+					iconColor: token("--muted"),
+					descriptionColor: token("--muted"),
+				},
 			},
 		});
-		for (const figure of containers) {
-			figure.removeAttribute("data-processed");
-			figure.textContent = figure.dataset.source ?? "";
-			figure.classList.add("mermaid");
+		for (const [i, figure] of containers.entries()) {
+			const source = figure.dataset.source ?? "";
+			const id = `diagram-${i}`;
+			try {
+				const { svg } = await mermaid.render(id, source);
+				figure.innerHTML = svg;
+			} catch {
+				document.getElementById(`d${id}`)?.remove();
+				figure.textContent = source;
+			}
 		}
-		await mermaid.run({ nodes: containers });
 	};
 
 	await render();
