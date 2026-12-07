@@ -359,6 +359,7 @@ main {
 }
 
 .prose pre {
+	tab-size: 2;
 	background: var(--code-bg);
 	padding: 0.85rem 1rem;
 	overflow-x: auto;
