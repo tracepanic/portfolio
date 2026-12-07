@@ -424,15 +424,17 @@ main {
 }
 
 .prose .diagram {
+	width: max-content;
+	max-width: calc(100vw - 3rem);
 	margin: 1.5rem 0;
 	overflow-x: auto;
-	text-align: center;
 	white-space: pre;
 	color: var(--muted);
 }
 
 .prose .diagram svg {
-	max-width: 100%;
+	display: block;
+	max-width: none;
 	height: auto;
 	white-space: normal;
 }
