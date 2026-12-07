@@ -1,13 +1,11 @@
 ---
 import Title from "@/components/Title.astro";
-import { projects } from "@/data/projects";
 import { site } from "@/data/site";
 import { work } from "@/data/work";
 import Base from "@/layouts/Base.astro";
 import { getPosts, isoDate } from "@/lib/posts";
 
-const current = work.filter((job) => job.period.endsWith("Present"));
-const featured = projects.filter((project) => project.featured);
+const current = work.find((job) => job.period.endsWith("Present"));
 const posts = (await getPosts()).slice(0, 3);
 ---
 
@@ -18,46 +16,15 @@ const posts = (await getPosts()).slice(0, 3);
 	</section>
 
 	{
-		current.length > 0 && (
+		current && (
 			<section class="block">
 				<Title level={2}>Currently</Title>
-				<dl class="rows">
-					{current.map((job) => (
-						<>
-							<dt>
-								<a href={job.url}>{job.company}</a>
-							</dt>
-							<dd>{job.role}</dd>
-						</>
-					))}
-				</dl>
+				<p>
+					{current.role} at <a href={current.url}>{current.company}</a>
+				</p>
 			</section>
 		)
 	}
-
-	<section class="block">
-		<Title level={2}>Selected projects</Title>
-		<div class="entries">
-			{
-				featured.map((project) => (
-					<article>
-						<h3>
-							<strong>{project.name}</strong>
-							{project.year && <span class="muted"> {project.year}</span>}
-						</h3>
-						<p>{project.tagline}</p>
-						{(project.code || project.live) && (
-							<p class="links">
-								{project.code && <a href={project.code}>code</a>}
-								{project.live && <a href={project.live}>live</a>}
-							</p>
-						)}
-					</article>
-				))
-			}
-		</div>
-		<p class="more"><a href="/projects">all projects</a></p>
-	</section>
 
 	{
 		posts.length > 0 && (
