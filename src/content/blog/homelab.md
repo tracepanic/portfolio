@@ -163,7 +163,8 @@ http://plakar.home.tracepanic.com {
 ## Backups, finally
 
 I work at [Plakar](https://plakar.io), so picking a backup tool was a
-no-brainer. Everything goes into an encrypted store in a Backblaze B2 bucket. It's one store for everything, with tags like `immich` and `homelab` to keep
+no-brainer. Everything goes into an encrypted store in a Backblaze B2 bucket.
+It's one store for everything, with tags like `immich` and `homelab` to keep
 things apart. One place to check, one place to clean up.
 
 Every night at 03:30 a systemd timer:
