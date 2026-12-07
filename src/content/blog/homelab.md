@@ -3,7 +3,7 @@ title: From a laptop in a drawer to a homelab I trust. Kinda.
 date: 2026-12-08
 description: How an old EliteBook became the server that holds my photos, my DNS and my experiments, and everything I fixed along the way.
 tags: [homelab, self-hosting, linux]
-draft: true
+draft: false
 ---
 
 Early this year I picked up an old laptop on sale. I figured I'd try a bit of
