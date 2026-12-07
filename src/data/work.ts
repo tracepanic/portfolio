@@ -13,7 +13,7 @@ export const work: Job[] = [
 		url: "https://plakar.io",
 		period: "Jan 2026 — Present",
 		description:
-			"Maintaining and improving documentation platform. Restructured docs using Diátaxis framework. Test Plakar backup workflows across platforms. Write guides for setting up automated backups on cloud infrastructure (e.g. OVHcloud).",
+			"Maintaining and improving the documentation and plakar.io. Test Plakar backup workflows across platforms. Write guides for setting up automated backups on cloud and on-prem infrastructure (e.g. AWS, OVHcloud, Scaleway, Proxmox, VMware).",
 	},
 	{
 		role: "Full-Stack Developer",
