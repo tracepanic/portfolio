@@ -39,13 +39,6 @@ export const projects: Project[] = [
 		featured: true,
 	},
 	{
-		name: "Luzin",
-		year: 2025,
-		tagline: "Full-stack learning management system.",
-		description:
-			"Feature-rich LMS with course management, user enrollment, and progress tracking. Built with TypeScript, Next.js, Prisma, TanStack, Tailwind CSS.",
-	},
-	{
 		name: "Open Craft",
 		tagline: "Infinite crafting game for CLI, Telegram, and web.",
 		description:
