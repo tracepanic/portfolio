@@ -16,10 +16,9 @@ const { Content } = await render(post);
 <Base
 	title={post.data.title}
 	description={post.data.description}
-	back={{ href: "/writing", label: "writing" }}
 	type="article"
 >
-	<article class="section">
+	<article>
 		<dl class="headers">
 			<dt>From:</dt>
 			<dd>{site.name}</dd>

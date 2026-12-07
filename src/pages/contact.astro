@@ -1,25 +1,18 @@
 ---
+import Title from "@/components/Title.astro";
 import { site } from "@/data/site";
 import Base from "@/layouts/Base.astro";
 ---
 
 <Base title="Contact">
-	<div class="section">
-		<h1>Contact</h1>
-		<div class="list" style="display: grid; gap: 1rem">
-			<div>
-				<p class="muted">Email</p>
-				<a href={`mailto:${site.email}`}>{site.email}</a>
-			</div>
-			<div style="margin: 0">
-				<p class="muted">GitHub</p>
-				<a href={site.github}>github.com/{site.githubHandle}</a>
-			</div>
-			<div style="margin: 0">
-				<p class="muted">LinkedIn</p>
-				<a href={site.linkedin}>{site.linkedinHandle}</a>
-			</div>
-		</div>
-		<p class="rule">Response time: usually within 24 hours.</p>
-	</div>
+	<Title>Contact</Title>
+	<dl class="rows stack gap-sm">
+		<dt>Email</dt>
+		<dd><a href={`mailto:${site.email}`}>{site.email}</a></dd>
+		<dt>GitHub</dt>
+		<dd><a href={site.github}>github.com/{site.githubHandle}</a></dd>
+		<dt>LinkedIn</dt>
+		<dd><a href={site.linkedin}>{site.linkedinHandle}</a></dd>
+	</dl>
+	<p class="muted" style="margin-top: 2rem">Response time: usually within 24 hours.</p>
 </Base>

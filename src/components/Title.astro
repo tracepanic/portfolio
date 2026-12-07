@@ -1,0 +1,13 @@
+---
+interface Props {
+	count?: number;
+	level?: 1 | 2;
+}
+
+const { count, level = 1 } = Astro.props;
+const Tag = level === 1 ? "h1" : "h2";
+---
+
+<Tag class="title">
+	<slot />{count !== undefined && <span class="muted"> ({count})</span>}
+</Tag>

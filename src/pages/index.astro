@@ -1,40 +1,52 @@
 ---
+import Title from "@/components/Title.astro";
 import { changelog } from "@/data/changelog";
-import { nav, site } from "@/data/site";
+import { site } from "@/data/site";
 import Base from "@/layouts/Base.astro";
+import { getPosts, isoDate } from "@/lib/posts";
+
+const posts = (await getPosts()).slice(0, 3);
 ---
 
-<Base back={false}>
-	<h1 style="font-size: 1.25em">{site.name}</h1>
-	<p style="margin-top: 0.5rem">{site.bio}</p>
+<Base>
+	<section class="block">
+		<h1 class="site">{site.name}</h1>
+		<p class="muted">
+			{site.current.role} at <a href={site.current.url}>{site.current.company}</a>
+		</p>
+		<p class="more">{site.bio}</p>
+	</section>
 
-	<div class="section">
-		<p>This site contains:</p>
-		<ul style="margin-top: 0.75rem; padding-left: 2ch">
-			{
-				nav.map((s) => (
-					<li>
-						→ <a href={s.href}>{s.label}</a>: {s.text}
-					</li>
-				))
-			}
-		</ul>
-	</div>
+	{
+		posts.length > 0 && (
+			<section class="block">
+				<Title level={2}>Latest writing</Title>
+				<dl class="rows">
+					{posts.map((post) => (
+						<>
+							<dt>{isoDate(post.data.date)}</dt>
+							<dd>
+								<a href={`/writing/${post.id}`}>{post.data.title}</a>
+							</dd>
+						</>
+					))}
+				</dl>
+			</section>
+		)
+	}
 
-	<div class="rule">
-		<div style="display: flex; justify-content: space-between" class="small">
-			<p>Recent Changes</p>
-			<a href="/changelog">all →</a>
-		</div>
-		<ul style="margin-top: 0.5rem">
+	<section class="block">
+		<Title level={2}>Recent changes</Title>
+		<dl class="rows">
 			{
 				changelog.slice(0, 4).map((entry) => (
-					<li class="row">
-						<span>{entry.date}</span>
-						<span>{entry.summary}</span>
-					</li>
+					<>
+						<dt>{entry.date}</dt>
+						<dd>{entry.summary}</dd>
+					</>
 				))
 			}
-		</ul>
-	</div>
+		</dl>
+		<p class="more"><a href="/changelog">all changes</a></p>
+	</section>
 </Base>

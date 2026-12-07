@@ -1,27 +1,27 @@
 ---
+import Title from "@/components/Title.astro";
 import { work } from "@/data/work";
 import Base from "@/layouts/Base.astro";
 ---
 
 <Base title="Work Experience">
-	<div class="section">
-		<h1>Work Experience</h1>
-		<div class="list">
-			{
-				work.map((job) => (
-					<div>
+	<Title>Work Experience</Title>
+	<dl class="rows stack gap-lg">
+		{
+			work.map((job) => (
+				<>
+					<dt>{job.period}</dt>
+					<dd>
 						<p>
-							<strong>
-								{job.role} ({job.period})
-							</strong>
+							<strong>{job.role}</strong>
 						</p>
 						<p class="muted">
 							<a href={job.url}>{job.company}</a>
 						</p>
-						<p style="margin-top: 0.5rem">{job.description}</p>
-					</div>
-				))
-			}
-		</div>
-	</div>
+						<p class="more">{job.description}</p>
+					</dd>
+				</>
+			))
+		}
+	</dl>
 </Base>

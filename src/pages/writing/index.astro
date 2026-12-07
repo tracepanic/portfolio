@@ -1,4 +1,5 @@
 ---
+import Title from "@/components/Title.astro";
 import Base from "@/layouts/Base.astro";
 import { getPosts, isoDate, readingTime } from "@/lib/posts";
 
@@ -6,35 +7,29 @@ const posts = await getPosts();
 ---
 
 <Base title="Writing">
-	<div class="section">
-		<h1>Writing</h1>
-		{
-			posts.length === 0 ? (
-				<p class="muted list">Nothing here yet.</p>
-			) : (
-				<ul class="list">
-					{posts.map((post) => (
-						<li>
-							<div class="row">
-								<span>{isoDate(post.data.date)}</span>
-								<span>
-									<a href={`/writing/${post.id}`}>
-										<strong>{post.data.title}</strong>
-									</a>
-								</span>
-							</div>
-							<p class="muted small archive-meta">
+	<Title count={posts.length}>Writing</Title>
+	{
+		posts.length === 0 ? (
+			<p class="muted">Nothing here yet.</p>
+		) : (
+			<dl class="rows stack gap-lg">
+				{posts.map((post) => (
+					<>
+						<dt>{isoDate(post.data.date)}</dt>
+						<dd>
+							<a href={`/writing/${post.id}`}>
+								<strong>{post.data.title}</strong>
+							</a>
+							{post.data.description && <p>{post.data.description}</p>}
+							<p class="muted">
 								{readingTime(post.body)}
 								{post.data.tags.length > 0 &&
 									` · ${post.data.tags.map((tag) => `[${tag}]`).join(" ")}`}
 							</p>
-							{post.data.description && (
-								<p class="archive-meta">{post.data.description}</p>
-							)}
-						</li>
-					))}
-				</ul>
-			)
-		}
-	</div>
+						</dd>
+					</>
+				))}
+			</dl>
+		)
+	}
 </Base>

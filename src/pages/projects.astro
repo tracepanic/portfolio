@@ -1,36 +1,37 @@
 ---
+import Title from "@/components/Title.astro";
 import { projects } from "@/data/projects";
 import Base from "@/layouts/Base.astro";
 ---
 
 <Base title="Projects">
-	<div class="section">
-		<h1>Projects</h1>
-		<div class="list">
-			{
-				projects.map((project) => (
-					<div>
-						<p>
-							<strong>{project.name}</strong>
-							{project.year && <span class="muted"> ({project.year})</span>}
-						</p>
-						{project.image && (
-							<img
-								src={project.image}
-								alt={`Screenshot of ${project.name}`}
-								class="shot"
-								loading="lazy"
-							/>
-						)}
-						<p class="muted">{project.tagline}</p>
-						<p style="margin-top: 0.5rem">{project.description}</p>
-						<p class="links small">
+	<Title count={projects.length}>Projects</Title>
+	<div class="entries">
+		{
+			projects.map((project) => (
+				<article>
+					<h2>
+						<strong>{project.name}</strong>
+						{project.year && <span class="muted"> {project.year}</span>}
+					</h2>
+					<p class="muted">{project.tagline}</p>
+					{project.image && (
+						<img
+							src={project.image}
+							alt={`Screenshot of ${project.name}`}
+							class="shot"
+							loading="lazy"
+						/>
+					)}
+					<p>{project.description}</p>
+					{(project.code || project.live) && (
+						<p class="links">
 							{project.code && <a href={project.code}>code</a>}
 							{project.live && <a href={project.live}>live</a>}
 						</p>
-					</div>
-				))
-			}
-		</div>
+					)}
+				</article>
+			))
+		}
 	</div>
 </Base>

@@ -1,20 +1,19 @@
 ---
+import Title from "@/components/Title.astro";
 import { changelog } from "@/data/changelog";
 import Base from "@/layouts/Base.astro";
 ---
 
 <Base title="Changelog">
-	<div class="section">
-		<h1>Changelog</h1>
-		<ul class="list" style="display: grid; gap: 0.5rem">
-			{
-				changelog.map((entry) => (
-					<li class="row" style="margin: 0">
-						<span>{entry.date}</span>
-						<span>{entry.summary}</span>
-					</li>
-				))
-			}
-		</ul>
-	</div>
+	<Title count={changelog.length}>Changelog</Title>
+	<dl class="rows">
+		{
+			changelog.map((entry) => (
+				<>
+					<dt>{entry.date}</dt>
+					<dd>{entry.summary}</dd>
+				</>
+			))
+		}
+	</dl>
 </Base>

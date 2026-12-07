@@ -2,19 +2,19 @@
 	color-scheme: light dark;
 	--bg: #fafafa;
 	--fg: #282828;
-	--muted: #5f5f5f;
+	--muted: #6b6b6b;
 	--border: #e2e2e2;
 	--code-bg: #f0f0f0;
-	--mono: "JetBrains Mono Variable", ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas,
-		"Liberation Mono", "DejaVu Sans Mono", monospace;
+	--mono: "JetBrains Mono Variable", ui-monospace, "SFMono-Regular", Menlo,
+		Monaco, Consolas, "Liberation Mono", monospace;
 }
 
 @media (prefers-color-scheme: dark) {
 	:root {
 		--bg: #101010;
 		--fg: #e0e0e0;
-		--muted: #9a9a9a;
-		--border: #2a2a2a;
+		--muted: #8e8e8e;
+		--border: #262626;
 		--code-bg: #1a1a1a;
 	}
 }
@@ -35,29 +35,22 @@ body {
 	color: var(--fg);
 	font-family: var(--mono);
 	font-size: 14px;
-	line-height: 1.6;
-}
-
-.page {
-	max-width: 80ch;
-	padding: 1rem 1.5rem 2rem;
+	line-height: 1.65;
 }
 
 h1,
 h2,
 h3,
-h4 {
-	font-size: 1em;
-	font-weight: 700;
-	margin: 0;
-}
-
+h4,
 p,
 ul,
 ol,
 pre,
-blockquote {
+blockquote,
+dl,
+dd {
 	margin: 0;
+	font-size: 1em;
 }
 
 ul {
@@ -89,60 +82,147 @@ a:hover {
 	color: var(--muted);
 }
 
-.small {
-	font-size: 12px;
+.page {
+	max-width: 76ch;
+	padding: 1.25rem 1.5rem 2.5rem;
 }
 
-.back {
+.top {
+	padding-bottom: 0.75rem;
+	border-bottom: 1px solid var(--border);
+}
+
+.site {
+	font-weight: 700;
 	text-decoration: none;
 }
 
-.back span {
-	text-decoration: underline;
-}
-
-.section {
-	margin-top: 2.5rem;
-}
-
-.list {
-	margin-top: 1.25rem;
-	margin-left: 0.5rem;
-}
-
-.list > * + * {
-	margin-top: 1.75rem;
-}
-
-.rule {
-	margin-top: 5rem;
-	padding-top: 1.25rem;
-	border-top: 1px solid var(--border);
-}
-
-.row {
+.nav {
 	display: flex;
-	gap: 1rem;
+	flex-wrap: wrap;
+	gap: 0 1.5ch;
 }
 
-.row > :first-child {
-	flex-shrink: 0;
+.top .nav a {
+	color: var(--muted);
+}
+
+.top .nav a:hover,
+.top .nav a[aria-current="page"] {
+	color: var(--fg);
+}
+
+main {
+	margin-top: 2rem;
+}
+
+.title {
+	font-weight: 700;
+	margin-bottom: 1rem;
+}
+
+.title::after {
+	content: "--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------";
+	display: block;
+	overflow: hidden;
+	white-space: nowrap;
+	font-weight: 400;
+	color: var(--muted);
+}
+
+.title .muted {
+	font-weight: 400;
+}
+
+.block + .block {
+	margin-top: 2.25rem;
+}
+
+.entries > * + * {
+	margin-top: 1.5rem;
+}
+
+.rows {
+	display: grid;
+	grid-template-columns: max-content 1fr;
+	gap: 0.25rem 2ch;
+}
+
+.rows > dt {
 	color: var(--muted);
 	font-variant-numeric: tabular-nums;
 }
 
-.links {
-	margin-top: 0.5rem;
-	display: flex;
-	gap: 1.5ch;
+.rows.gap-sm {
+	row-gap: 0.5rem;
 }
 
-footer {
-	display: flex;
-	justify-content: space-between;
-	gap: 1rem;
+.rows.gap-md {
+	row-gap: 0.75rem;
+}
+
+.rows.gap-lg {
+	row-gap: 1.5rem;
+}
+
+@media (max-width: 520px) {
+	.rows.stack {
+		grid-template-columns: 1fr;
+		row-gap: 0;
+	}
+
+	.rows.stack > dd + dt {
+		margin-top: 1.25rem;
+	}
+}
+
+.more {
+	margin-top: 0.5rem;
+}
+
+.links a::before {
+	content: "[";
 	color: var(--muted);
-	font-size: 12px;
+	display: inline-block;
+}
+
+.links a::after {
+	content: "]";
+	color: var(--muted);
+	display: inline-block;
+}
+
+.links {
+	display: flex;
+	gap: 1ch;
+}
+
+.shot {
+	display: block;
+	max-width: 100%;
+	margin: 0.5rem 0;
+	border: 1px solid var(--border);
+}
+
+.sig {
+	margin-top: 4rem;
+	color: var(--muted);
+}
+
+.sig p:first-child {
+	white-space: pre;
+}
+
+.headers {
+	display: grid;
+	grid-template-columns: max-content 1fr;
+	column-gap: 1ch;
+	padding-bottom: 1rem;
+	border-bottom: 1px dashed var(--border);
+}
+
+.headers dt {
+	color: var(--muted);
 }
 
 .prose {
@@ -156,6 +236,7 @@ footer {
 .prose h2,
 .prose h3 {
 	margin-top: 2em;
+	font-weight: 700;
 }
 
 .prose h2::before {
@@ -213,39 +294,4 @@ footer {
 
 .prose img {
 	max-width: 100%;
-}
-
-.headers {
-	display: grid;
-	grid-template-columns: max-content 1fr;
-	column-gap: 1ch;
-	margin: 0;
-	padding-bottom: 1rem;
-	border-bottom: 1px dashed var(--border);
-}
-
-.headers dt {
-	color: var(--muted);
-}
-
-.headers dd {
-	margin: 0;
-}
-
-.archive-meta {
-	margin-top: 0.25rem;
-	padding-left: calc(10ch + 1rem);
-}
-
-@media (max-width: 480px) {
-	.archive-meta {
-		padding-left: 0;
-	}
-}
-
-.shot {
-	display: block;
-	max-width: 100%;
-	margin-top: 0.5rem;
-	border: 1px solid var(--border);
 }

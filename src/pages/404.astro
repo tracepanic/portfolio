@@ -1,10 +1,9 @@
 ---
+import Title from "@/components/Title.astro";
 import Base from "@/layouts/Base.astro";
 ---
 
 <Base title="Not found">
-	<div class="section">
-		<h1>404 — Page not found</h1>
-		<p class="muted" style="margin-top: 0.5rem">That page doesn’t exist.</p>
-	</div>
+	<Title>404 — Page not found</Title>
+	<p class="muted">That page doesn’t exist. Try <a href="/">the home page</a>.</p>
 </Base>
