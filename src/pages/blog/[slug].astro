@@ -6,11 +6,16 @@ import { getPosts, mailDate, readingTime } from "@/lib/posts";
 
 export async function getStaticPaths() {
 	const posts = await getPosts();
-	return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+	return posts.map((post, i) => ({
+		params: { slug: post.id },
+		props: { post, newer: posts[i - 1], older: posts[i + 1] },
+	}));
 }
 
-const { post } = Astro.props;
-const { Content } = await render(post);
+const { post, newer, older } = Astro.props;
+const { Content, headings } = await render(post);
+const sections = headings.filter((heading) => heading.depth === 2);
+const reply = `mailto:${site.email}?subject=${encodeURIComponent(`Re: ${post.data.title}`)}`;
 ---
 
 <Base
@@ -40,8 +45,48 @@ const { Content } = await render(post);
 				)
 			}
 		</dl>
+		{
+			sections.length >= 3 && (
+				<nav class="toc" aria-label="Contents">
+					<p class="muted">Contents:</p>
+					<ol>
+						{sections.map((heading) => (
+							<li>
+								<a href={`#${heading.slug}`}>{heading.text}</a>
+							</li>
+						))}
+					</ol>
+				</nav>
+			)
+		}
 		<div class="prose">
 			<Content />
 		</div>
+		<footer class="post-end">
+			<dl class="rows">
+				<dt>Reply:</dt>
+				<dd><a href={reply}>by email</a></dd>
+				{
+					newer && (
+						<>
+							<dt>Newer:</dt>
+							<dd>
+								<a href={`/blog/${newer.id}`}>{newer.data.title}</a>
+							</dd>
+						</>
+					)
+				}
+				{
+					older && (
+						<>
+							<dt>Older:</dt>
+							<dd>
+								<a href={`/blog/${older.id}`}>{older.data.title}</a>
+							</dd>
+						</>
+					)
+				}
+			</dl>
+		</footer>
 	</article>
 </Base>
