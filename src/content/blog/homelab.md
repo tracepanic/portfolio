@@ -12,10 +12,6 @@ and it comes with something most tiny servers don't have: a battery.
 
 So I made it a server.
 
-<!-- Screenshot: the laptop on its shelf
-![The EliteBook sitting on a shelf with the lid closed](/blog/homelab/laptop.jpg)
--->
-
 ## Version one
 
 I installed Arch on it and set `systemd-logind` to ignore the lid switch, so I
@@ -221,11 +217,7 @@ everything but can't touch anything. It also runs network monitors that keep
 an eye on my home DNS, Immich over Tailscale, the B2 endpoint and plain old
 internet reachability.
 
-![Beszel showing CPU, load, memory and swap graphs for the server](/blog/homelab/beszel.png)
-
-<!-- Screenshot: Beszel's container list or network monitors
-![Beszel listing every container as healthy](/blog/homelab/beszel-containers.png)
--->
+![Beszel showing CPU, load, memory and swap graphs](/blog/homelab/beszel.png)
 
 Every container has a health check now too. So "running" actually means
 "working", not just "hasn't crashed yet".
@@ -252,10 +244,6 @@ Every container has a health check now too. So "running" actually means
   AdGuard's only upstream, Quad9, was failing every few minutes. Yes, I know.
   You should always have a backup DNS. Stupid of me. Now AdGuard asks Quad9
   and Cloudflare at the same time and takes whichever answers first.
-
-<!-- Screenshot: Immich on your phone or in the browser
-![Immich photo timeline](/blog/homelab/immich.png)
--->
 
 ## Where it's at now
 
