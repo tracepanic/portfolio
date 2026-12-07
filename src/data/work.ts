@@ -19,7 +19,7 @@ export const work: Job[] = [
 		role: "Full-Stack Developer",
 		company: "Compyle AI",
 		url: "https://compyle.ai",
-		period: "Sep 2025 — Present",
+		period: "Sep 2025 — Jan 2026",
 		description:
 			"Built community platform for AI coding agent ecosystem. Developed features for hackathons and app publishing. Worked with Next.js, TanStack, Drizzle, PostgreSQL.",
 	},
